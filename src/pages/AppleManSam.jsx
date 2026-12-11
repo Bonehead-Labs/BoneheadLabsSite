@@ -19,7 +19,6 @@ import {
   samBosses,
   samLoadouts,
   samMaps,
-  samPlannedLoadouts,
   samRequirements,
 } from "../data/site";
 
@@ -164,12 +163,12 @@ const features = [
   {
     icon: Layers3,
     title: "Build progression",
-    copy: "Upgrade weapons, combine items and unlock loadouts that change how each run plays.",
+    copy: "Upgrade weapons, combine items and unlock loadouts. Every loadout has its own ultimate.",
   },
   {
     icon: Trophy,
-    title: "Bosses & endless mode",
-    copy: "Complete stages and boss fights, then continue in endless mode and compare scores on the global leaderboards.",
+    title: "Bosses & Rising Tide",
+    copy: "Three acts and a final boss on every map, then Rising Tide, the endless mode. Each map has High Score and Fastest Clear leaderboards.",
   },
 ];
 
@@ -183,7 +182,7 @@ export default function AppleManSam() {
     <div className="sam-page">
       <SEO
         title="Apple Man Sam"
-        description="Apple Man Sam is a survivors-like roguelite with manual aiming, weapon upgrades, bosses and endless mode. In early access on Steam, with a free demo."
+        description="Apple Man Sam is a survivors-like roguelite with manual aiming, weapon upgrades, bosses and endless mode. Out now on Steam, with a free demo."
         image="/media/sam-hero.webp"
       />
       <section className="sam-hero" ref={hero}>
@@ -203,7 +202,7 @@ export default function AppleManSam() {
           </Link>
           <Reveal className="sam-hero-inner">
             <Kicker>
-              <span className="live-dot" /> Early access on Steam
+              <span className="live-dot" /> Out now on Steam
             </Kicker>
             <h1>
               <span className="sr-only">Apple Man Sam</span>
@@ -222,7 +221,6 @@ export default function AppleManSam() {
               <span>A Bonehead Labs game</span>
               <span>PC</span>
               <span>Single player</span>
-              <span>Early access</span>
               <span>Free demo</span>
             </div>
           </Reveal>
@@ -231,10 +229,10 @@ export default function AppleManSam() {
 
       <div className="wrap sam-stats">
         {[
-          [<strong key="a">6</strong>, "Loadouts"],
-          [<strong key="b">2</strong>, "Maps"],
-          [<strong key="c">4</strong>, "Bosses"],
-          [<strong key="d">280+</strong>, "Quests"],
+          [<strong key="a">10</strong>, "Loadouts"],
+          [<strong key="b">4</strong>, "Maps"],
+          [<strong key="c">6</strong>, "Bosses"],
+          [<strong key="d">473</strong>, "Quests"],
         ].map(([value, label]) => (
           <Reveal key={label}>
             {value}
@@ -255,8 +253,9 @@ export default function AppleManSam() {
           </p>
           <p>
             Choose upgrades as you level up, collect items and complete quests
-            to unlock new loadouts. Finish a run by defeating the boss, or
-            continue in endless mode.
+            to unlock new loadouts and maps. A run is three acts, each ending
+            in a boss fight, then the map's final boss. A clear takes about ten
+            minutes. After a clear, keep going in Rising Tide.
           </p>
         </Reveal>
       </section>
@@ -287,7 +286,7 @@ export default function AppleManSam() {
 
       <section className="section wrap" id="loadouts">
         <SectionHead kicker="Play as Sam" title="Loadouts">
-          <p>Each loadout has three weapons, and each weapon has its own ability.</p>
+          <p>Each loadout has three weapons and an ultimate.</p>
         </SectionHead>
         <div className="loadout-grid">
           {samLoadouts.map((loadout, index) => (
@@ -308,22 +307,11 @@ export default function AppleManSam() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="loadout-planned">
-          <div className="loadout-planned-sprites">
-            {samPlannedLoadouts.map((loadout) => (
-              <Sprite key={loadout.id} src={`/media/sam/${loadout.id}-idle.png`} frames={7} fps={6} />
-            ))}
-          </div>
-          <p>
-            {samPlannedLoadouts.map((loadout) => loadout.name).join(", ").replace(/, ([^,]*)$/, " and $1")}{" "}
-            are planned for the full release.
-          </p>
-        </Reveal>
       </section>
 
       <section className="wrap" id="bosses">
         <SectionHead kicker="Enemies" title="Bosses">
-          <p>Four bosses in early access. Each map ends in a boss arena.</p>
+          <p>Six bosses. Each map ends in a final boss.</p>
         </SectionHead>
         <div className="boss-grid">
           {samBosses.map((boss, index) => (
@@ -332,7 +320,7 @@ export default function AppleManSam() {
                 <Sprite src={`/media/sam/boss-${boss.id}.png`} frames={boss.frames} fps={7} />
               </div>
               <h3>{boss.name}</h3>
-              <p>{boss.arena ? `${boss.arena} arena` : "Appears during runs"}</p>
+              <p>{boss.arena ? `Final boss, ${boss.arena}` : "Act boss"}</p>
             </Reveal>
           ))}
         </div>
@@ -340,7 +328,7 @@ export default function AppleManSam() {
 
       <section className="section wrap" id="maps">
         <SectionHead kicker="Maps" title="Where you fight">
-          <p>The Dusty Town and The Space Station are planned for the full release.</p>
+          <p>Four maps. The City is open from the start; quests unlock the rest.</p>
         </SectionHead>
         <div className="map-grid">
           {samMaps.map((map, index) => (
@@ -384,9 +372,9 @@ export default function AppleManSam() {
       <section className="sam-cta">
         <Reveal className="sam-cta-panel">
           <div>
-            <Kicker>Early access</Kicker>
+            <Kicker>Out now</Kicker>
             <h2>Apple Man Sam on Steam</h2>
-            <p className="sam-cta-line">Available now in early access, with a free demo.</p>
+            <p className="sam-cta-line">Available now on Steam, with a free demo.</p>
             <div className="button-row">
               <Button href={links.steam}>Get it on Steam</Button>
               <Button to="/games" variant="secondary">

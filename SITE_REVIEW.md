@@ -1,3 +1,26 @@
+# Website update — December 2026
+
+Prepared on branch `claude/site-update-dec-2026` for the owner's review. Nothing here is published until the branch is merged to `main`.
+
+## Fixes
+
+- Apple Man Sam left early access on 2 December 2026 (Steam page checked 11 December). Every "early access" label, the homepage badge, the page metadata and the direct-link page descriptions now say it is out now on Steam; the free demo is still offered.
+- Apple Man Sam page: ten loadouts (the four planned ones are playable), six bosses (Billy the Chilly and Cole the Corn as act bosses; President Potato, King Broccoli, Sheriff Shallot and Emperor Eggplant as final bosses), four maps with the 1.0 menu thumbnails, 473 quests, three acts per run and Rising Tide. Facts come from the game's data files (`data/loadouts.json`, `data/levels.json`, `data/weapons.json`, `data/release_manifest.json`) and the 1.0 release notes. The boss sprites are the game's own idle sheets.
+- Instrumenta: Forge3D was renamed Dimensio in October 2026, and Delineare (drawing) joined the suite, so the software page lists eight applications. Brand files are copied again from Instrumenta commit `46e32ab`. The release note links to the Windows installer on the Instrumenta releases page.
+- Ward Work: the teaser said one to four players; the game design document says a crew of two to six.
+
+## Scheduled news posts
+
+A post whose date is after today's date in Melbourne is left out of the build (`scripts/blog-schedule.mjs`): it is not in the bundle, the blog, the direct-link pages or the sitemap. The deploy workflow now also runs every day at 20:00 UTC (7 am in Melbourne in summer), so a post appears on its date without another push. `npm run dev` shows every post, scheduled ones included. GitHub turns off scheduled workflows in a repository with no commits for 60 days; if a post does not appear, run the workflow by hand or push a commit.
+
+Posts follow the tone rules above: plain, first person, short, no slogans or jokes. Historical posts are unchanged.
+
+| Date | Post |
+| --- | --- |
+| 12 December 2026 | Apple Man Sam 1.0 is out |
+| 18 December 2026 | Instrumenta: eight apps and a Windows installer |
+| 8 January 2027 | 2026 at Bonehead Labs |
+
 # Website redesign — October 2026
 
 The owner asked for a full redesign with creative freedom, keeping the Bonehead mascot and promoting the games and software. The previous design is commit `22b2652` on `main`; revert to it if needed.

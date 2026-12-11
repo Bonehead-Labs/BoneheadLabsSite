@@ -17,7 +17,7 @@ export default function Games() {
               Games<em>.</em>
             </h1>
             <p className="page-hero-line">
-              Apple Man Sam is in early access on Steam, with a free demo. Two
+              Apple Man Sam is out now on Steam, with a free demo. Two
               more games are in development.
             </p>
           </Reveal>

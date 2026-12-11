@@ -9,7 +9,8 @@ export const links = {
   instrumenta: "https://github.com/George-Nizor/Instrumenta",
 };
 // Accents and one-line descriptions follow Instrumenta brand v2 (brand/tokens.json and each
-// product's README). Motus is discontinued; Fabula carries its place in the suite.
+// product's README). Motus is discontinued; Fabula carries its place in the suite. Forge3D was
+// renamed Dimensio in October 2026, and Delineare joined the suite.
 export const software = [
   {
     id: "fabula",
@@ -78,15 +79,26 @@ export const software = [
       "Generate speech on your own graphics card. Text, reference recordings, voice profiles and generated audio stay on your computer.",
   },
   {
-    id: "forge3d",
-    repo: "https://github.com/George-Nizor/Forge3D",
-    name: "Forge3D",
+    id: "dimensio",
+    repo: "https://github.com/George-Nizor/Dimensio",
+    name: "Dimensio",
     discipline: "3D",
     glyph: "A cube",
     color: "#EE7752",
-    line: "Prompt-driven 3D modelling.",
+    line: "A Blender course, and a Workshop that builds models from a prompt.",
     description:
-      "Turns a prompt into a versioned local 3D run, keeps the transcript and previews the result, working alongside Blender and Godot.",
+      "Exercises you do in Blender itself. Dimensio measures the models you make and keeps a record of them. Its Workshop builds a model from a prompt with Claude Code or Codex. Dimensio was called Forge3D until October 2026.",
+  },
+  {
+    id: "delineare",
+    repo: "https://github.com/George-Nizor/Delineare",
+    name: "Delineare",
+    discipline: "Drawing",
+    glyph: "A pencil that has just drawn a line",
+    color: "#A2A700",
+    line: "A drawing course you practise on paper.",
+    description:
+      "34 lessons in six parts, from a first confident line to a scene drawn from imagination. Each lesson plays a free video from the teacher who made it and gives you an exercise with a timer. The first three lessons are written; the rest follow in updates.",
   },
 ];
 // Early prototypes made while learning Godot. Shown as studio history, not as current games.
@@ -142,27 +154,28 @@ export const gallery = [
     alt: "The Apple Man Sam weapon and item shop",
   },
 ];
-// Apple Man Sam content from the game's data files (loadouts.json, levels.json, boss scenes).
+// Apple Man Sam 1.0 content from the game's data files (loadouts.json, levels.json, weapons.json,
+// release_manifest.json) and the 1.0 release notes.
 // Sprite sheets in public/media/sam are horizontal strips: idle 7 frames, run 8 frames.
 export const samLoadouts = [
   { id: "standard", name: "Standard Issue", type: "Ranged", weapons: ["Handgun", "Rifle", "Rocket Launcher"] },
   { id: "ninja", name: "Ninja", type: "Melee", weapons: ["Katana", "Shurikens", "Nunchucks"] },
   { id: "engineer", name: "Engineer", type: "Ranged", weapons: ["Shotgun", "Sentry Turret", "C4"] },
-  { id: "knight", name: "Knight", type: "Melee", weapons: ["Longsword", "Crossbow", "Mace and Shield"] },
+  { id: "cowboy", name: "Cowboy", type: "Ranged", weapons: ["Revolver", "Double Barrel", "Lever Action"] },
+  { id: "knight", name: "Knight", type: "Hybrid", weapons: ["Longsword", "Crossbow", "Mace and Shield"] },
+  { id: "spaceman", name: "Spaceman", type: "Hybrid", weapons: ["Laser Rifle", "Radiation Gauntlets", "Fusion Grenades"] },
   { id: "peasant", name: "Peasant", type: "Melee", weapons: ["Hoe", "Bare Fists", "Rocks"] },
   { id: "wizard", name: "Wizard", type: "Ranged", weapons: ["Fire Wand", "Ice Staff", "Tome of Fruitaria"] },
-];
-export const samPlannedLoadouts = [
-  { id: "cowboy", name: "Cowboy" },
-  { id: "spaceman", name: "Spaceman" },
-  { id: "cyborg", name: "Cyborg" },
-  { id: "king", name: "King" },
+  { id: "cyborg", name: "Cyborg", type: "Hybrid", weapons: ["Laser Cannon", "Rocket Cannon", "Energy Blade"] },
+  { id: "king", name: "King", type: "Hybrid", weapons: ["Royal Sceptre", "Pistols of Peace", "Godly Aura"] },
 ];
 export const samBosses = [
   { id: "billy", name: "Billy the Chilly", frames: 4 },
   { id: "cole", name: "Cole the Corn", frames: 3 },
   { id: "potato", name: "President Potato", frames: 6, arena: "The City" },
   { id: "broccoli", name: "King Broccoli", frames: 6, arena: "The Kingdom" },
+  { id: "shallot", name: "Sheriff Shallot", frames: 6, arena: "Dusty Town" },
+  { id: "eggplant", name: "Emperor Eggplant", frames: 4, arena: "Space Station" },
 ];
 export const samMaps = [
   {
@@ -177,7 +190,21 @@ export const samMaps = [
     name: "The Kingdom",
     unlock: "Unlocked through quests",
     image: "/media/sam/map-kingdom.webp",
-    alt: "Overview of The Kingdom map: a walled town and castle surrounded by farms and districts",
+    alt: "Overview of The Kingdom map: a walled market town around a moated castle",
+  },
+  {
+    id: "dusty-town",
+    name: "Dusty Town",
+    unlock: "Unlocked through quests",
+    image: "/media/sam/map-dusty-town.webp",
+    alt: "Overview of the Dusty Town map: frontier streets with a saloon, a barn and a railway",
+  },
+  {
+    id: "space-station",
+    name: "Space Station",
+    unlock: "Unlocked through quests",
+    image: "/media/sam/map-space-station.webp",
+    alt: "Overview of the Space Station map: modules joined by walkways, in orbit above a planet",
   },
 ];
 export const samRequirements = [

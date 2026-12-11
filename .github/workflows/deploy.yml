@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main ]
+  # Rebuild every morning so scheduled blog posts appear on their date (scripts/blog-schedule.mjs).
+  # 20:00 UTC is 7 am in Melbourne in summer and 6 am in winter.
+  schedule:
+    - cron: '0 20 * * *'
   workflow_dispatch:
 
 permissions:

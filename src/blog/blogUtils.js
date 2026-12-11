@@ -33,9 +33,9 @@ export function resolvePostImage(path) {
   return path;
 }
 
-// Import all markdown files in the posts directory as raw strings
-// Use an absolute path to be robust across environments
-const blogPosts = import.meta.glob('/src/blog/posts/*.md', { as: 'raw', eager: true });
+// The posts as raw strings, keyed by path. The virtual module comes from vite.config.js and leaves
+// out posts scheduled for a later date (scripts/blog-schedule.mjs).
+import blogPosts from 'virtual:blog-posts';
 
 export function getAllPosts() {
   try {

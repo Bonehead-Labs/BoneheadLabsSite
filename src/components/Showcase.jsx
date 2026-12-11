@@ -79,7 +79,7 @@ export function SamShowcase({ id = "apple-man-sam" }) {
         <div className="sam-show-body">
           <Reveal className="sam-show-copy">
             <Kicker className="kicker-sam">
-              <span className="live-dot" /> Early access on Steam
+              <span className="live-dot" /> Out now on Steam
             </Kicker>
             <h2 className="sam-logo-title">
               <img src="/media/sam-logo.webp" alt="Apple Man Sam" width="1000" height="563" />
@@ -279,12 +279,12 @@ export function LabProjects() {
           <Kicker>Working title</Kicker>
           <h3>Ward Work</h3>
           <p className="lab-line">
-            A co-op hospital game for one to four players. Run the hospital
+            A co-op hospital game for two to six players. Run the hospital
             together and perform physics-based surgery on incoming patients.
           </p>
           <ul className="tag-row">
             <li>
-              <UsersRound size={16} aria-hidden="true" /> 1–4 players
+              <UsersRound size={16} aria-hidden="true" /> 2–6 players
             </li>
             <li>
               <Globe size={16} aria-hidden="true" /> Online co-op

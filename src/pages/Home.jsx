@@ -97,7 +97,7 @@ function HeroStickers() {
       </Float>
       <Float depth={1} className="f-forge">
         <Sticker rotate={10} className="sticker-plain ii-hover">
-          <InstrumentaIcon id="forge3d" />
+          <InstrumentaIcon id="dimensio" />
         </Sticker>
       </Float>
       <Float depth={2} className="f-spark">
@@ -118,7 +118,7 @@ function SpinBadge() {
         </defs>
         <text>
           <textPath href="#badge-circle" textLength="462" lengthAdjust="spacing">
-            Apple Man Sam · Early access on Steam ·
+            Apple Man Sam · Out now on Steam ·
           </textPath>
         </text>
       </svg>
@@ -137,7 +137,7 @@ export default function Home() {
   const posts = getRecentPosts(3);
   return (
     <>
-      <SEO description="Bonehead Labs is a game and software studio. Apple Man Sam is in early access on Steam, and Instrumenta is a suite of local creative tools." />
+      <SEO description="Bonehead Labs is a game and software studio. Apple Man Sam is out now on Steam, and Instrumenta is a suite of local creative tools." />
       <section className="hero" ref={hero}>
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-glow" aria-hidden="true" />

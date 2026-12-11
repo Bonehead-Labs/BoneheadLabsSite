@@ -11,5 +11,5 @@ copies; the source of truth is `Instrumenta/brand/` in the Instrumenta repositor
 | `public/media/instrumenta-organ.png` | `brand/icons/png/instrumenta-512.png` |
 | colours in `src/styles/instrumenta.css` and `src/data/site.js` | `brand/tokens.json` |
 
-Copied at Instrumenta commit `ed44190` (October 2026). Do not edit the copies: change the brand in
+Copied at Instrumenta commit `46e32ab` (December 2026, with Dimensio and Delineare). Do not edit the copies: change the brand in
 Instrumenta, rebuild it there, and copy the files again.

@@ -51,7 +51,7 @@ export default function Projects() {
     <div className="software-page ins">
       <SEO
         title="Instrumenta & software"
-        description="Instrumenta is a suite of local creative tools for video, graphics, screenwriting, learning, chess, voice and 3D. In development, with source on GitHub."
+        description="Instrumenta is a suite of local creative tools for video, graphics, screenwriting, learning, chess, voice, 3D and drawing. In development, with source on GitHub."
         image="/media/instrumenta-organ.png"
       />
       <section className="ins-hero">
@@ -67,8 +67,8 @@ export default function Projects() {
               computer.
             </p>
             <p className="ins-body">
-              Video, graphics, screenwriting, learning, chess, voice and 3D.
-              Seven applications, each its own program, gathered behind one
+              Video, graphics, screenwriting, learning, chess, voice, 3D and drawing.
+              Eight applications, each its own program, gathered behind one
               launcher that installs, updates and opens them.
             </p>
             <div className="ins-actions">
@@ -118,7 +118,7 @@ export default function Projects() {
           <Reveal className="ins-heading">
             <p className="ins-kicker">The suite</p>
             <h2>The applications</h2>
-            <p>Seven applications, each in development.</p>
+            <p>Eight applications, each in development.</p>
           </Reveal>
           <div className="ins-console" style={{ "--accent": selected.color }}>
             <div
@@ -178,6 +178,11 @@ export default function Projects() {
             <h3>Release status</h3>
             <p>
               Instrumenta is in development. Names and features may change.
+              The Windows installer is on its{" "}
+              <a href={`${links.instrumenta}/releases/latest`} target="_blank" rel="noreferrer">
+                releases page
+              </a>
+              , and it installs and updates the apps.
             </p>
           </aside>
         </div>

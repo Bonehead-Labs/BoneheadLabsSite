@@ -1,10 +1,10 @@
-import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import fm from "front-matter";
+import { readPosts } from "./blog-schedule.mjs";
 const output = process.argv[2] || "dist";
 const html = await readFile(path.join(output, "index.html"), "utf8");
 const studioDescription =
-  "Bonehead Labs is a game and software studio. Apple Man Sam is in early access on Steam, and Instrumenta is a suite of local creative tools.";
+  "Bonehead Labs is a game and software studio. Apple Man Sam is out now on Steam, and Instrumenta is a suite of local creative tools.";
 const routes = [
   [
     "games",
@@ -14,19 +14,19 @@ const routes = [
   [
     "games/apple-man-sam",
     "Apple Man Sam",
-    "Apple Man Sam is a survivors-like roguelite with manual aiming, weapon upgrades, bosses and endless mode. In early access on Steam, with a free demo.",
+    "Apple Man Sam is a survivors-like roguelite with manual aiming, weapon upgrades, bosses and endless mode. Out now on Steam, with a free demo.",
     "/media/sam-hero.webp",
   ],
   [
     "apple-man-sam",
     "Apple Man Sam",
-    "Apple Man Sam is a survivors-like with manual aiming. In early access on Steam, with a free demo.",
+    "Apple Man Sam is a survivors-like with manual aiming. Out now on Steam, with a free demo.",
     "/media/sam-hero.webp",
   ],
   [
     "software",
     "Instrumenta & software",
-    "Instrumenta is a suite of local creative tools for video, graphics, screenwriting, learning, chess, voice and 3D. In development, with source on GitHub.",
+    "Instrumenta is a suite of local creative tools for video, graphics, screenwriting, learning, chess, voice, 3D and drawing. In development, with source on GitHub.",
     "/media/instrumenta-organ.png",
   ],
   [
@@ -50,11 +50,8 @@ const routes = [
     "Updates on game and software development at Bonehead Labs.",
   ],
 ];
-for (const file of await readdir("src/blog/posts")) {
-  if (!file.endsWith(".md")) continue;
-  const { attributes } = fm(
-    await readFile(path.join("src/blog/posts", file), "utf8"),
-  );
+// Only published posts get a page and a sitemap entry; scheduled ones wait for their date.
+for (const { file, attributes } of readPosts()) {
   routes.push([
     `blog/${file.slice(0, -3)}`,
     attributes.title,
