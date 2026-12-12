@@ -7,14 +7,13 @@ import {
   Infinity as InfinityIcon,
   Skull,
   UsersRound,
-  Stethoscope,
   Globe,
-  Monitor,
-  MousePointer2,
   Heart,
+  Factory,
+  CableCar,
+  Earth,
 } from "lucide-react";
 import { Button, Kicker, Reveal, TextLink, useMotion } from "./UI";
-import Mascot from "./Mascot";
 import Sprite from "./Sprite";
 import { links, samLoadouts, software } from "../data/site";
 import { InstrumentaIcon } from "../brand/instrumenta/InstrumentaIcon";
@@ -175,143 +174,74 @@ export function InstrumentaShowcase() {
 
 // Top-down operating theatre: four players around a patient. Illustrated rather than captured,
 // because the game is at an early prototype stage.
-const wardPlayers = [
-  { x: 318, y: 58, cap: "var(--teal)", tool: "scalpel", look: [0, 1] },
-  { x: 150, y: 176, cap: "var(--pink)", tool: "paddles", look: [1, 0] },
-  { x: 300, y: 290, cap: "var(--brass)", tool: "clamp", look: [0, -1] },
-  { x: 482, y: 92, cap: "var(--violet)", tool: "syringe", look: [-0.7, 0.7] },
+const labGames = [
+  {
+    id: "lift",
+    title: "Lift",
+    image: "/media/blog-lift-announce.webp",
+    width: 1536,
+    height: 864,
+    alt: "Lift: the keeper stands by a row of smelters under the space elevator's tower",
+    pixel: true,
+    line: "A 2D pixel-art factory game about running a space elevator. Build the works at the bottom and sell what they make at the top.",
+    tags: [
+      { icon: Factory, label: "Factory building" },
+      { icon: CableCar, label: "Space elevator" },
+      { icon: Layers3, label: "Pixel art" },
+    ],
+    note: "Demo in playtesting. Details will change.",
+  },
+  {
+    id: "suck-up-the-sea",
+    title: "Suck Up the Sea",
+    image: "/media/blog-suck-up-the-sea-teaser.webp",
+    width: 1600,
+    height: 900,
+    alt: "Suck Up the Sea: a giant head rises behind a striped straw station over the sea",
+    line: "A first-person co-op automation game. Drain the Earth's oceans for a very thirsty visitor, starting with a paper straw.",
+    tags: [
+      { icon: UsersRound, label: "Up to 12 players" },
+      { icon: Globe, label: "Online co-op" },
+      { icon: Earth, label: "A real Earth" },
+    ],
+    note: "Early in development. Details will change.",
+  },
 ];
-
-function WardArt() {
-  return (
-    <div className="ward-art" aria-hidden="true">
-      <svg className="ward-scene" viewBox="0 0 640 340">
-        <circle className="ward-lamp" cx="318" cy="176" r="118" />
-        <g className="ward-monitor-svg">
-          <rect x="22" y="22" width="112" height="72" rx="14" />
-          <rect className="ward-monitor-screen" x="32" y="32" width="92" height="52" rx="7" />
-          <path className="ecg-trace" pathLength="100" d="M36 60H58L64 55L70 64L76 58H84L90 38L97 78L104 50L110 60H120" />
-        </g>
-        <g className="ward-tray">
-          <rect x="520" y="226" width="96" height="74" rx="14" />
-          <path d="M538 248H592M538 264H580M538 280H598" />
-        </g>
-        <g className="ward-table">
-          <rect x="198" y="112" width="250" height="128" rx="24" />
-          <rect className="ward-sheet" x="214" y="128" width="168" height="96" rx="38" />
-          <path className="ward-fold" d="M246 132V220" />
-          <circle className="ward-patient-head" cx="408" cy="176" r="30" />
-          <path className="ward-patient-hair" d="M396 150C414 142 434 152 436 170C428 162 412 160 400 166Z" />
-        </g>
-        {wardPlayers.map((player, index) => {
-          const [lx, ly] = player.look;
-          const angle = (Math.atan2(ly, lx) * 180) / Math.PI;
-          return (
-            <g key={player.cap} transform={`translate(${player.x} ${player.y})`}>
-              <g className="ward-player" style={{ "--delay": `${index * -0.45}s` }}>
-                <ellipse
-                  className="ward-shoulders"
-                  style={{ fill: player.cap }}
-                  rx="44"
-                  ry="22"
-                  transform={`translate(${-lx * 10} ${-ly * 10}) rotate(${angle + 90})`}
-                />
-                <circle className="ward-hand" cx={lx * 30 - ly * 22} cy={ly * 30 + lx * 22} r="10" />
-                <circle className="ward-hand" cx={lx * 30 + ly * 22} cy={ly * 30 - lx * 22} r="10" />
-                <circle className="ward-head" r="27" />
-                <path
-                  className="ward-cap"
-                  style={{ fill: player.cap }}
-                  d="M-27 2A27 27 0 0 1 27 2C16 -4 -16 -4 -27 2Z"
-                  transform={`rotate(${angle - 90})`}
-                />
-                <circle className="ward-eye" cx={lx * 11 - ly * 9} cy={ly * 11 + lx * 9} r="3.6" />
-                <circle className="ward-eye" cx={lx * 11 + ly * 9} cy={ly * 11 - lx * 9} r="3.6" />
-              </g>
-            </g>
-          );
-        })}
-      </svg>
-      <span className="ward-stamp">Early prototype</span>
-    </div>
-  );
-}
-
-function FriendArt() {
-  const area = useRef(null);
-  const motionOn = useMotion();
-  return (
-    <div className="friend-art" ref={area}>
-      <div className="friend-window" aria-hidden="true">
-        <div className="friend-bar">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="friend-lines">
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
-      </div>
-      <MousePointer2 className="friend-cursor" aria-hidden="true" />
-      <motion.div
-        className="friend-buddy"
-        drag={motionOn}
-        dragConstraints={area}
-        dragElastic={0.25}
-        dragTransition={{ bounceStiffness: 400, bounceDamping: 12 }}
-        whileDrag={{ scale: 1.08, rotate: -8 }}
-      >
-        <Mascot sticker label="" />
-      </motion.div>
-    </div>
-  );
-}
 
 export function LabProjects() {
   return (
     <div className="lab-grid">
-      <Reveal as="article" className="lab-card lab-ward">
-        <WardArt />
-        <div className="lab-copy">
-          <Kicker>Working title</Kicker>
-          <h3>Ward Work</h3>
-          <p className="lab-line">
-            A co-op hospital game for two to six players. Run the hospital
-            together and perform physics-based surgery on incoming patients.
-          </p>
-          <ul className="tag-row">
-            <li>
-              <UsersRound size={16} aria-hidden="true" /> 2–6 players
-            </li>
-            <li>
-              <Globe size={16} aria-hidden="true" /> Online co-op
-            </li>
-            <li>
-              <Stethoscope size={16} aria-hidden="true" /> Physics surgery
-            </li>
-          </ul>
-          <p className="lab-note">Early in development. Details will change.</p>
-        </div>
-      </Reveal>
-      <Reveal as="article" className="lab-card lab-friend" delay={0.08}>
-        <FriendArt />
-        <div className="lab-copy">
-          <Kicker>New version · in development</Kicker>
-          <h3>Bonehead Friend</h3>
-          <ul className="tag-row">
-            <li>
-              <Monitor size={16} aria-hidden="true" /> Desktop companion
-            </li>
-            <li>
-              <MousePointer2 size={16} aria-hidden="true" /> Physics play
-            </li>
-          </ul>
-          <p className="lab-note">A new version, separate from the 2025 prototype.</p>
-        </div>
-      </Reveal>
+      {labGames.map((game, index) => (
+        <Reveal
+          as="article"
+          key={game.id}
+          className={`lab-card${index % 2 ? " lab-flip" : ""}`}
+          delay={index * 0.08}
+        >
+          <div className={`lab-art${game.pixel ? " is-pixel" : ""}`}>
+            <img
+              src={game.image}
+              alt={game.alt}
+              width={game.width}
+              height={game.height}
+              loading="lazy"
+            />
+          </div>
+          <div className="lab-copy">
+            <Kicker>In development</Kicker>
+            <h3>{game.title}</h3>
+            <p className="lab-line">{game.line}</p>
+            <ul className="tag-row">
+              {game.tags.map(({ icon: Icon, label }) => (
+                <li key={label}>
+                  <Icon size={16} aria-hidden="true" /> {label}
+                </li>
+              ))}
+            </ul>
+            <p className="lab-note">{game.note}</p>
+          </div>
+        </Reveal>
+      ))}
     </div>
   );
 }

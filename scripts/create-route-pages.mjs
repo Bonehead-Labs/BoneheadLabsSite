@@ -9,7 +9,7 @@ const routes = [
   [
     "games",
     "Games",
-    "Games from Bonehead Labs: Apple Man Sam and new projects in development.",
+    "Games from Bonehead Labs: Apple Man Sam, with Lift and Suck Up the Sea in development.",
   ],
   [
     "games/apple-man-sam",

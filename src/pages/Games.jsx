@@ -7,7 +7,7 @@ export default function Games() {
     <>
       <SEO
         title="Games"
-        description="Games from Bonehead Labs: Apple Man Sam and new projects in development."
+        description="Games from Bonehead Labs: Apple Man Sam, with Lift and Suck Up the Sea in development."
       />
       <section className="page-hero wrap">
         <div className="page-hero-grid">
@@ -37,7 +37,7 @@ export default function Games() {
       <SamShowcase id="featured" />
       <section className="section wrap games-lab" id="in-development">
         <SectionHead kicker="Coming later" title="In development">
-          <p>Early prototypes. More details when they are ready.</p>
+          <p>The next two games. More details when they are ready.</p>
         </SectionHead>
         <LabProjects />
       </section>

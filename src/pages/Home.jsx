@@ -172,7 +172,7 @@ export default function Home() {
 
       <section className="section wrap" id="in-the-lab">
         <SectionHead kicker="Games" title="In development">
-          <p>Early prototypes. More details when they are ready.</p>
+          <p>The next two games. More details when they are ready.</p>
         </SectionHead>
         <LabProjects />
       </section>

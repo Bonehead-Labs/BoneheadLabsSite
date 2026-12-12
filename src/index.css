@@ -1405,10 +1405,10 @@ mark {
   align-self: center;
   padding: 32px 40px 36px;
 }
-.lab-friend {
+.lab-flip {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 }
-.lab-friend .friend-art {
+.lab-flip .lab-art {
   order: 2;
   border-right: 0;
   border-left: var(--line) solid var(--ink);
@@ -1428,251 +1428,22 @@ mark {
   font: 500 0.82rem var(--mono);
   color: var(--muted);
 }
-.ward-art,
-.friend-art {
+.lab-art {
   position: relative;
   min-height: 360px;
   overflow: hidden;
   border-right: var(--line) solid var(--ink);
+  background: var(--ink);
 }
-.ward-art {
-  display: grid;
-  place-items: center;
-  background-color: var(--mint);
-  background-image:
-    linear-gradient(rgba(7, 27, 30, 0.07) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(7, 27, 30, 0.07) 2px, transparent 2px);
-  background-size: 44px 44px;
-}
-.ecg-trace {
-  fill: none;
-  stroke: #5df2a0;
-  stroke-width: 3.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  stroke-dasharray: 100 100;
-  filter: drop-shadow(0 0 6px rgba(93, 242, 160, 0.7));
-  animation: ecg 2.4s linear infinite;
-}
-:root[data-motion="off"] .ecg-trace {
-  animation: none;
-  stroke-dasharray: none;
-}
-@keyframes ecg {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-.ward-scene {
+.lab-art img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  max-height: 420px;
-  overflow: visible;
+  object-fit: cover;
 }
-.ward-scene rect,
-.ward-scene circle,
-.ward-scene ellipse,
-.ward-scene path {
-  stroke: var(--ink);
-  stroke-width: 4;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.ward-scene .ward-lamp {
-  fill: rgba(255, 252, 230, 0.55);
-  stroke: none;
-  animation: ward-lamp 3.6s ease-in-out infinite alternate;
-}
-@keyframes ward-lamp {
-  from {
-    opacity: 0.7;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.ward-monitor-svg > rect:first-child {
-  fill: var(--ink-2);
-}
-.ward-scene .ward-monitor-screen {
-  fill: #082622;
-  stroke-width: 2;
-}
-.ward-scene .ecg-trace {
-  stroke: #5df2a0;
-  stroke-width: 3;
-}
-.ward-tray rect {
-  fill: #dfe7e5;
-}
-.ward-scene .ward-tray path {
-  fill: none;
-  stroke: #8a9a98;
-  stroke-width: 5;
-}
-.ward-table > rect:first-child {
-  fill: #eef4f2;
-}
-.ward-sheet {
-  fill: var(--sky);
-}
-.ward-scene .ward-fold {
-  fill: none;
-  stroke: rgba(7, 27, 30, 0.35);
-  stroke-width: 3;
-}
-.ward-patient-head,
-.ward-head {
-  fill: #f6cfae;
-}
-.ward-scene .ward-patient-hair {
-  fill: #6b4a2f;
-  stroke-width: 2;
-}
-.ward-player {
-  animation: ward-bob 1.8s ease-in-out infinite;
-  animation-delay: var(--delay);
-}
-@keyframes ward-bob {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -5px;
-  }
-}
-.ward-hand {
-  fill: #fffcf4;
-}
-.ward-scene .ward-shoulders {
-  stroke-width: 4;
-}
-.ward-scene .ward-cap {
-  stroke-width: 3;
-}
-.ward-scene .ward-eye {
-  fill: var(--ink);
-  stroke: none;
-}
-.ward-stamp {
-  position: absolute;
-  left: 18px;
-  bottom: 16px;
-  padding: 6px 12px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--cream);
-  font: 700 0.72rem var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transform: rotate(-3deg);
-}
-:root[data-motion="off"] .ward-player,
-:root[data-motion="off"] .ward-lamp {
-  animation: none;
-}
-.friend-art {
-  background-color: #e4d9fb;
-  background-image: radial-gradient(circle, rgba(7, 27, 30, 0.12) 1.3px, transparent 1.5px);
-  background-size: 22px 22px;
-}
-.friend-window {
-  position: absolute;
-  left: 9%;
-  right: 9%;
-  top: 34px;
-  bottom: -24px;
-  border: var(--line) solid var(--ink);
-  border-radius: 20px 20px 0 0;
-  background: var(--cream);
-  box-shadow: 8px 8px 0 rgba(7, 27, 30, 0.22);
-}
-.friend-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding-inline: 14px;
-  border-bottom: var(--line) solid var(--ink);
-}
-.friend-bar i {
-  width: 13px;
-  height: 13px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: var(--pink);
-}
-.friend-bar i:nth-child(2) {
-  background: var(--brass);
-}
-.friend-bar i:nth-child(3) {
-  background: var(--lime);
-}
-.friend-lines {
-  display: grid;
-  gap: 12px;
-  padding: 22px 24px;
-}
-.friend-lines i {
-  height: 11px;
-  border-radius: 6px;
-  background: var(--paper-deep);
-}
-.friend-lines i:nth-child(1) {
-  width: 64%;
-}
-.friend-lines i:nth-child(2) {
-  width: 46%;
-}
-.friend-lines i:nth-child(3) {
-  width: 78%;
-}
-.friend-lines i:nth-child(4) {
-  width: 36%;
-}
-.friend-buddy {
-  position: absolute;
-  z-index: 3;
-  left: calc(50% - 62px);
-  bottom: 14px;
-  width: 124px;
-  cursor: grab;
-  touch-action: none;
-}
-.friend-buddy:active {
-  cursor: grabbing;
-}
-.friend-cursor {
-  position: absolute;
-  z-index: 4;
-  left: calc(50% + 44px);
-  bottom: 96px;
-  width: 36px;
-  height: 36px;
-  fill: var(--cream);
-  stroke: var(--ink);
-  stroke-width: 2;
-  pointer-events: none;
-  animation: cursor-nudge 3.2s ease-in-out infinite;
-}
-:root[data-motion="off"] .friend-cursor {
-  animation: none;
-}
-@keyframes cursor-nudge {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  45% {
-    transform: translate(-18px, 14px);
-  }
-  55% {
-    transform: translate(-18px, 14px) scale(0.9);
-  }
+.lab-art.is-pixel img {
+  image-rendering: pixelated;
 }
 
 /* ---- Studio band and posts ---- */
@@ -3222,12 +2993,11 @@ mark {
     width: min(70%, 300px);
   }
   .lab-card,
-  .lab-friend {
+  .lab-flip {
     grid-template-columns: 1fr;
   }
-  .ward-art,
-  .friend-art,
-  .lab-friend .friend-art {
+  .lab-art,
+  .lab-flip .lab-art {
     order: 0;
     min-height: 300px;
     border-left: 0;
@@ -3362,9 +3132,8 @@ mark {
   .ins-show-apps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .ward-art,
-  .friend-art {
-    height: 260px;
+  .lab-art {
+    min-height: 220px;
   }
   .lab-copy {
     padding: 22px 22px 26px;
