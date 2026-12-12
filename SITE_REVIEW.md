@@ -20,6 +20,10 @@ Posts follow the tone rules above: plain, first person, short, no slogans or jok
 | 12 December 2026 | Apple Man Sam 1.0 is out |
 | 18 December 2026 | Instrumenta: eight apps and a Windows installer |
 | 8 January 2027 | 2026 at Bonehead Labs |
+| 15 January 2027 | Announcing Lift |
+| 29 January 2027 | Suck Up the Sea |
+
+The Lift pictures are the key art and Steam page screenshots from the Lift repository (`marketing/`), kept at full size because they are pixel art. The Suck Up the Sea pictures are store screenshots from its repository (`docs/art/marketing/screenshots/`), scaled to 1600 px. Neither game has a public Steam page yet; add the link to each post once it does.
 
 # Website redesign — October 2026
 

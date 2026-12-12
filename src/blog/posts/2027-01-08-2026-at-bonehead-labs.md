@@ -19,7 +19,7 @@ This was the year Bonehead Labs shipped its first game on Steam.
 
 Ward Work is in development. It is a co-op hospital game for two to six players, with physics-based surgery. I'll share more when there is something to show.
 
-There are more games in development that I'm not ready to show yet. News about them will be posted here first.
+Two more games are in development, and I'll announce both here this month.
 
 Thanks for following along.
 
