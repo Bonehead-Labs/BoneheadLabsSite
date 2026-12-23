@@ -1428,6 +1428,9 @@ mark {
   font: 500 0.82rem var(--mono);
   color: var(--muted);
 }
+.lab-steam {
+  margin-top: 18px;
+}
 .lab-art {
   position: relative;
   min-height: 360px;
