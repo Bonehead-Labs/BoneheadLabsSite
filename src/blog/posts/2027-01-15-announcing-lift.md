@@ -35,7 +35,7 @@ Traders dock at the station's pier, and you sell them what the factory made. Dow
 
 # Where it is
 
-Lift is made in Godot. The demo is built and I'm playtesting it now.
+Lift is made in Godot, and I'm playtesting it now.
 
 The Steam page is up, and you can add Lift to your wishlist there.
 

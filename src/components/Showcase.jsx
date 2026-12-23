@@ -189,7 +189,7 @@ const labGames = [
       { icon: CableCar, label: "Space elevator" },
       { icon: Layers3, label: "Pixel art" },
     ],
-    note: "Demo in playtesting. Details will change.",
+    note: "In playtesting. Details will change.",
     steam: links.liftSteam,
   },
   {

@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { readPosts } from "./blog-schedule.mjs";
+import { shareImage } from "../src/blog/postImages.js";
 const output = process.argv[2] || "dist";
 const html = await readFile(path.join(output, "index.html"), "utf8");
 const studioDescription =
@@ -74,6 +75,7 @@ for (const { file, attributes } of readPosts()) {
     `blog/${file.slice(0, -3)}`,
     attributes.title,
     attributes.excerpt,
+    shareImage(attributes.image),
   ]);
 }
 const escape = (text) =>

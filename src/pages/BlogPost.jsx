@@ -5,6 +5,10 @@ import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import { Button, Kicker, SEO, TextLink, formatDate } from "../components/UI";
 import { getPostBySlug, resolvePostImage } from "../blog/blogUtils";
+import { shareImage } from "../blog/postImages";
+
+// Posts older than this carry the "From the archive" note.
+const ARCHIVE_AFTER_DAYS = 180;
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -22,11 +26,14 @@ export default function BlogPost() {
         <Button to="/blog">Back to the blog</Button>
       </div>
     );
+  const archived =
+    Date.now() - post.date.getTime() > ARCHIVE_AFTER_DAYS * 24 * 60 * 60 * 1000;
   return (
     <div className="article-page">
       <SEO
         title={post.frontmatter.title}
         description={post.frontmatter.excerpt}
+        image={shareImage(post.frontmatter.image)}
       />
       <header className="article-header wrap">
         <Link to="/blog" className="back-link">
@@ -46,10 +53,11 @@ export default function BlogPost() {
       </header>
       <div className="article-layout wrap">
         <aside className="article-sidebar">
-          <Kicker>From the archive</Kicker>
+          <Kicker>{archived ? "From the archive" : "About this post"}</Kicker>
           <p>
-            Written {formatDate(post.date)}. Product plans and tool details
-            reflect that time.
+            Written {formatDate(post.date)}.
+            {archived &&
+              " Product plans and tool details reflect that time."}
           </p>
           <Link to="/games">
             Games today <ArrowUpRight size={15} aria-hidden="true" />

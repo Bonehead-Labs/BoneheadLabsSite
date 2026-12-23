@@ -17,9 +17,10 @@ This was the year Bonehead Labs shipped its first game on Steam.
 
 # 2027
 
-Ward Work is in development. It is a co-op hospital game for two to six players, with physics-based surgery. I'll share more when there is something to show.
+Two games are in development, and I'll write about both here this month.
 
-Two more games are in development, and I'll announce both here this month.
+- **Lift** is a 2D pixel-art factory game about running a space elevator.
+- **Suck Up the Sea** is a first-person co-op automation game about draining the Earth's oceans.
 
 Thanks for following along.
 

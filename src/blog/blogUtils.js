@@ -1,13 +1,5 @@
 import fm from 'front-matter';
-
-// Serve optimized copies while preserving the historical markdown asset references.
-const blogImageUrls = {
-  'Cursor.png': '/media/blog-cursor.webp',
-  'BANNER_V2.png': '/media/blog-banner-v2.webp',
-  'BONEHEAD_BANNER.png': '/media/blog-bonehead-banner.webp',
-  'APPLE-MAN-SAM-ART.png': '/media/blog-apple-man-sam-art.webp',
-  'Official-banner.png': '/media/blog-official-banner.webp',
-};
+import { blogImageUrls } from './postImages';
 
 // Resolve a blog image path. Supports:
 // - @blog-images/filename.png -> resolves via Vite to hashed asset URL
