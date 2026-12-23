@@ -23,7 +23,7 @@ Posts follow the tone rules above: plain, first person, short, no slogans or jok
 | 15 January 2027 | Announcing Lift |
 | 29 January 2027 | Suck Up the Sea |
 
-The Lift pictures are the key art and Steam page screenshots from the Lift repository (`marketing/`), kept at full size because they are pixel art. The Suck Up the Sea pictures are store screenshots from its repository (`docs/art/marketing/screenshots/`), scaled to 1600 px. Lift has had a public Steam page since 13 December 2026 (`https://store.steampowered.com/app/5776710/`), so its post and its card on the games page need the link, and the post's last section needs rewording. Add the link to the Suck Up the Sea post once its page is public.
+The Lift pictures are the key art and Steam page screenshots from the Lift repository (`marketing/`), kept at full size because they are pixel art. The Suck Up the Sea pictures are store screenshots from its repository (`docs/art/marketing/screenshots/`), scaled to 1600 px. Lift has had a public Steam page since 13 December 2026 (`https://store.steampowered.com/app/5776710/`); pull request #2 adds the link to its post and its card. Add the link to the Suck Up the Sea post once its page is public.
 
 # Website redesign — October 2026
 
