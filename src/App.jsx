@@ -147,8 +147,12 @@ function Footer() {
             {[
               ["Steam", links.steam],
               ["YouTube", links.youtube],
-              ["GitHub", links.github],
+              ["Twitch", links.twitch],
               ["X", links.x],
+              ["Bluesky", links.bluesky],
+              ["Instagram", links.instagram],
+              ["Reddit", links.reddit],
+              ["GitHub", links.github],
             ].map(([label, href]) => (
               <a key={label} href={href} target="_blank" rel="noreferrer">
                 {label} <ArrowUpRight size={15} aria-hidden="true" />

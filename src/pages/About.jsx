@@ -1,7 +1,7 @@
 import { ArrowUpRight, ChartNoAxesCombined, Gamepad2, Code2, Bot } from "lucide-react";
 import { Kicker, Reveal, SectionHead, SEO, TextLink } from "../components/UI";
 import Mascot from "../components/Mascot";
-import { origins } from "../data/site";
+import { links, origins } from "../data/site";
 
 const chapters = [
   {
@@ -66,7 +66,10 @@ export default function About() {
               I handle programming, design, art and the business. My background
               is in analytics and data engineering.
             </p>
-            <TextLink href="https://georgenizoridis.com">georgenizoridis.com</TextLink>
+            <div className="button-row">
+              <TextLink href="https://georgenizoridis.com">georgenizoridis.com</TextLink>
+              <TextLink href={links.georgeYoutube}>Devlogs on YouTube</TextLink>
+            </div>
           </Reveal>
           <Reveal className="page-hero-art about-hero-art" delay={0.1}>
             <div className="about-photo">
