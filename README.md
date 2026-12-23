@@ -1,6 +1,6 @@
 # Bonehead Labs
 
-The independent studio website, built with React, Vite and Framer Motion. Bonehead Labs has the homepage; Apple Man Sam has its own campaign page. The site also contains games, the Instrumenta software preview, the studio story, a journal and contact details.
+The independent studio website, built with React, Vite and Framer Motion. Bonehead Labs has the homepage; Apple Man Sam has its own campaign page. The site also contains games, the Instrumenta software page, the studio story, a blog and contact details.
 
 ## Local development
 
@@ -31,27 +31,36 @@ After editing, run `npm run build:review` again and refresh the browser. Use the
 | Address                | Content                                                     |
 | ---------------------- | ----------------------------------------------------------- |
 | `/`                    | Bonehead Labs studio homepage and featured work             |
-| `/games`               | Apple Man Sam, early prototype teasers and previous demos   |
+| `/games`               | Apple Man Sam, with Lift and Suck Up the Sea in development |
 | `/games/apple-man-sam` | Dedicated Apple Man Sam campaign and gameplay gallery       |
-| `/software`            | Instrumenta preview, tool filters and existing repositories |
-| `/about`               | Founder, studio history and working philosophy              |
-| `/blog`                | Searchable journal                                          |
-| `/blog/:slug`          | Archived Markdown article                                   |
+| `/software`            | The eight Instrumenta apps and other public repositories    |
+| `/about`               | Founder, studio history and the 2025 itch.io prototypes     |
+| `/blog`                | Searchable blog; scheduled posts stay hidden until their date |
+| `/blog/:slug`          | One Markdown post                                           |
 | `/contact`             | Email address, social links and email-draft helper          |
 
 The earlier `/projects` address redirects to `/software`; `/apple-man-sam` redirects to the game campaign. Legacy hash links are recovered. Unknown pages have a designed not-found screen.
 
-- `src/data/site.js`: external links, software descriptions, demos, repositories and game gallery.
+- `src/data/site.js`: external links, software descriptions, prototypes, repositories, and Apple Man Sam's gallery, loadouts, bosses, maps and system requirements.
 - `src/components/Mascot.jsx`: the animated vector mascot (eye tracking, blinking, click reaction). `mascotPaths.js` holds its traced layers.
-- `src/components/Showcase.jsx`: the Apple Man Sam and Instrumenta showcases, in-development teasers and demo cards shared by the home and games pages.
+- `src/components/Showcase.jsx`: the Apple Man Sam and Instrumenta showcases, and the in-development cards for Lift and Suck Up the Sea, shared by the home and games pages.
 - `src/components/UI.jsx`: buttons, reveals, draggable stickers and page metadata.
 - `src/index.css`: fonts, design tokens, layouts, animation and responsive styles.
 - `src/styles/instrumenta.css`: the `/software` page, which follows the Instrumenta brand.
-- `src/blog/posts/`: historical journal content. Filenames are permanent article URLs.
+- `src/blog/posts/`: the blog posts, published and scheduled. Filenames are permanent article URLs.
+- `scripts/blog-schedule.mjs`: decides which posts a build includes (see [Blog posts](#blog-posts)).
 - `public/media/`: optimized copies of existing studio, game and Instrumenta artwork.
 - `public/fonts/instrumenta/`: self-hosted Fraunces, Commissioner and Spline Sans Mono with their licences, used across the site.
 
 The contact form opens the visitor's email application with a draft; it does not submit to a server. Site motion respects the operating-system preference and can also be paused from the header.
+
+## Blog posts
+
+Add a Markdown file named `YYYY-MM-DD-slug.md` to `src/blog/posts/`, with `title`, `date`, `excerpt`, `tags`, `readTime`, `image` and `author` in its front matter.
+
+A post dated after today's date in Melbourne is scheduled: a production or review build leaves it out of the bundle, the blog, the direct-link pages and the sitemap. `npm run dev` shows every post, scheduled ones included.
+
+The deploy workflow runs every day at 20:00 UTC, so a post appears on its date without another push. GitHub often starts scheduled runs late, by several hours at times. To publish sooner on the day, run the workflow by hand from the Actions tab. GitHub also turns scheduled runs off after 60 days without a commit.
 
 ## Production
 
@@ -61,7 +70,7 @@ npm run build
 
 This builds `dist/`. The post-build script creates HTML entry pages with page-specific metadata and a sitemap, so direct links work on GitHub Pages. `public/404.html` handles uncatalogued paths and older links through the React router.
 
-The GitHub Actions workflow builds and publishes on pushes to `main`. Commit the reviewed source changes and generated `dist/` output before pushing. The legacy `npm run deploy` helper stages only generated output, so source changes must already be committed when using it.
+The GitHub Actions workflow (`.github/workflows/deploy.yml`) runs its own build and publishes it on every push to `main`, every day at 20:00 UTC, and when started by hand. It doesn't use the committed `dist/`, which was last updated in October 2026 and is out of date, so there is no need to commit a new one. The legacy `npm run deploy` helper commits `dist/` and pushes straight to `main`; a normal push does the same job.
 
 ## Content review
 

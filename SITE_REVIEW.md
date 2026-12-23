@@ -1,17 +1,17 @@
 # Website update — December 2026
 
-Prepared on branch `claude/site-update-dec-2026` for the owner's review. Nothing here is published until the branch is merged to `main`.
+Prepared on branch `claude/site-update-dec-2026` and published on 12 December 2026.
 
 ## Fixes
 
 - Apple Man Sam left early access on 2 December 2026 (Steam page checked 11 December). Every "early access" label, the homepage badge, the page metadata and the direct-link page descriptions now say it is out now on Steam; the free demo is still offered.
 - Apple Man Sam page: ten loadouts (the four planned ones are playable), six bosses (Billy the Chilly and Cole the Corn as act bosses; President Potato, King Broccoli, Sheriff Shallot and Emperor Eggplant as final bosses), four maps with the 1.0 menu thumbnails, 473 quests, three acts per run and Rising Tide. Facts come from the game's data files (`data/loadouts.json`, `data/levels.json`, `data/weapons.json`, `data/release_manifest.json`) and the 1.0 release notes. The boss sprites are the game's own idle sheets.
 - Instrumenta: Forge3D was renamed Dimensio in October 2026, and Delineare (drawing) joined the suite, so the software page lists eight applications. Brand files are copied again from Instrumenta commit `46e32ab`. The release note links to the Windows installer on the Instrumenta releases page.
-- Ward Work: the teaser said one to four players; the game design document says a crew of two to six.
+- Ward Work: the teaser said one to four players; the game design document says a crew of two to six. Later on 12 December, Lift and Suck Up the Sea took the place of the Ward Work and Bonehead Friend teasers (`bfa655f`).
 
 ## Scheduled news posts
 
-A post whose date is after today's date in Melbourne is left out of the build (`scripts/blog-schedule.mjs`): it is not in the bundle, the blog, the direct-link pages or the sitemap. The deploy workflow now also runs every day at 20:00 UTC (7 am in Melbourne in summer), so a post appears on its date without another push. `npm run dev` shows every post, scheduled ones included. GitHub turns off scheduled workflows in a repository with no commits for 60 days; if a post does not appear, run the workflow by hand or push a commit.
+A post whose date is after today's date in Melbourne is left out of the build (`scripts/blog-schedule.mjs`): it is not in the bundle, the blog, the direct-link pages or the sitemap. The deploy workflow now also runs every day at 20:00 UTC (7 am in Melbourne in summer), so a post appears on its date without another push. In practice GitHub starts these runs late: from 14 to 23 December they began between about 10 am and 8 pm Melbourne time, and one began just before 2 am the next day. `npm run dev` shows every post, scheduled ones included. GitHub turns off scheduled workflows in a repository with no commits for 60 days; if a post does not appear, run the workflow by hand or push a commit.
 
 Posts follow the tone rules above: plain, first person, short, no slogans or jokes. Historical posts are unchanged.
 
@@ -23,7 +23,7 @@ Posts follow the tone rules above: plain, first person, short, no slogans or jok
 | 15 January 2027 | Announcing Lift |
 | 29 January 2027 | Suck Up the Sea |
 
-The Lift pictures are the key art and Steam page screenshots from the Lift repository (`marketing/`), kept at full size because they are pixel art. The Suck Up the Sea pictures are store screenshots from its repository (`docs/art/marketing/screenshots/`), scaled to 1600 px. Neither game has a public Steam page yet; add the link to each post once it does.
+The Lift pictures are the key art and Steam page screenshots from the Lift repository (`marketing/`), kept at full size because they are pixel art. The Suck Up the Sea pictures are store screenshots from its repository (`docs/art/marketing/screenshots/`), scaled to 1600 px. Lift has had a public Steam page since 13 December 2026 (`https://store.steampowered.com/app/5776710/`), so its post and its card on the games page need the link, and the post's last section needs rewording. Add the link to the Suck Up the Sea post once its page is public.
 
 # Website redesign — October 2026
 
