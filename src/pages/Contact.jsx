@@ -55,10 +55,14 @@ export default function Contact() {
           </button>
           <div className="social-list">
             {[
-              ["YouTube", "Development videos", links.youtube],
-              ["GitHub", "Software repositories", links.github],
-              ["X", "Studio updates", links.x],
               ["Steam", "Apple Man Sam", links.steam],
+              ["YouTube", "Trailers and gameplay", links.youtube],
+              ["Twitch", "Live development", links.twitch],
+              ["X", "Studio updates", links.x],
+              ["Bluesky", "Studio updates", links.bluesky],
+              ["Instagram", "Clips and pictures", links.instagram],
+              ["Reddit", "Posts and questions", links.reddit],
+              ["GitHub", "Software repositories", links.github],
             ].map(([name, description, href]) => (
               <a key={name} href={href} target="_blank" rel="noreferrer">
                 <span>
