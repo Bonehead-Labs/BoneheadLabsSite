@@ -24,6 +24,17 @@ const routes = [
     "/media/sam-hero.webp",
   ],
   [
+    "applemansam",
+    "Apple Man Sam",
+    "Apple Man Sam is a survivors-like with manual aiming. Out now on Steam, with a free demo.",
+    "/media/sam-hero.webp",
+  ],
+  [
+    "lift",
+    "Lift",
+    "Lift is a 2D pixel-art factory game about running a space elevator. In development at Bonehead Labs.",
+  ],
+  [
     "software",
     "Instrumenta & software",
     "Instrumenta is a suite of local creative tools for video, graphics, screenwriting, learning, chess, voice, 3D and drawing. In development, with source on GitHub.",
@@ -50,6 +61,13 @@ const routes = [
     "Updates on game and software development at Bonehead Labs.",
   ],
 ];
+// Addresses that forward to another page. App.jsx does the redirect; the canonical link names the real page.
+const aliases = {
+  projects: "software",
+  "apple-man-sam": "games/apple-man-sam",
+  applemansam: "games/apple-man-sam",
+  lift: "games",
+};
 // Only published posts get a page and a sitemap entry; scheduled ones wait for their date.
 for (const { file, attributes } of readPosts()) {
   routes.push([
@@ -70,7 +88,7 @@ for (const [
   description = studioDescription,
   image = "/Assets/Official-banner.png",
 ] of routes) {
-  const canonical = `https://boneheadlabs.org/${route === "projects" ? "software" : route === "apple-man-sam" ? "games/apple-man-sam" : route}`;
+  const canonical = `https://boneheadlabs.org/${aliases[route] ?? route}`;
   const page = html
     .replace(
       /<title>.*?<\/title>/,
@@ -106,9 +124,7 @@ for (const [
 }
 const canonicalRoutes = [
   "",
-  ...routes
-    .map(([route]) => route)
-    .filter((route) => !["projects", "apple-man-sam"].includes(route)),
+  ...routes.map(([route]) => route).filter((route) => !(route in aliases)),
 ];
 await writeFile(
   path.join(output, "sitemap.xml"),
