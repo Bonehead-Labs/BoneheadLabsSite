@@ -39,7 +39,7 @@ After editing, run `npm run build:review` again and refresh the browser. Use the
 | `/blog/:slug`          | Archived Markdown article                                   |
 | `/contact`             | Email address, social links and email-draft helper          |
 
-The earlier `/projects` address redirects to `/software`; `/apple-man-sam` redirects to the game campaign. Legacy hash links are recovered. Unknown pages have a designed not-found screen.
+The earlier `/projects` address redirects to `/software`; `/apple-man-sam` and `/applemansam` redirect to the game campaign, and `/lift` to the in-development section of `/games`. The Steam pages link to `/applemansam` and `/lift`. Legacy hash links are recovered. Unknown pages have a designed not-found screen.
 
 - `src/data/site.js`: external links, software descriptions, demos, repositories and game gallery.
 - `src/components/Mascot.jsx`: the animated vector mascot (eye tracking, blinking, click reaction). `mascotPaths.js` holds its traced layers.

@@ -285,6 +285,15 @@ export default function App() {
                   path="/apple-man-sam"
                   element={<Navigate to="/games/apple-man-sam" replace />}
                 />
+                {/* The website links on the two Steam pages. */}
+                <Route
+                  path="/applemansam"
+                  element={<Navigate to="/games/apple-man-sam" replace />}
+                />
+                <Route
+                  path="/lift"
+                  element={<Navigate to="/games#in-development" replace />}
+                />
                 <Route path="/software" element={<Projects />} />
                 <Route
                   path="/projects"
