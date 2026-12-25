@@ -29,7 +29,11 @@ The planet is a real Earth, shrunk down, built from real elevation data. The sea
 
 # Where it is
 
-Suck Up the Sea is early in development, made in Godot. There is no Steam page yet. I'll share more here as it comes together.
+Suck Up the Sea is early in development, made in Godot. I'll share more here as it comes together.
+
+The Steam page is up, and you can add Suck Up the Sea to your wishlist there.
+
+- [Suck Up the Sea on Steam](https://store.steampowered.com/app/5868280/)
 
 ## Explore More of Bonehead Labs
 - [Games](https://boneheadlabs.org/games) - Game library.
