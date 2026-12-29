@@ -20,7 +20,7 @@ const chapters = [
     title: "Bonehead Labs today",
     icon: Code2,
     color: "var(--brass)",
-    copy: "I'm developing Apple Man Sam, new game prototypes and the Instrumenta software suite.",
+    copy: "Apple Man Sam is out on Steam. I'm now developing two more games, Lift and Suck Up the Sea, and the Instrumenta software suite.",
   },
 ];
 const values = [

@@ -6,17 +6,23 @@ import { getAllPosts, resolvePostImage } from "../blog/blogUtils";
 
 const filters = ["All posts", "Games", "Development", "Studio"];
 
+// Development takes every post that is neither about a game nor about the studio, so a post with
+// new tags always shows under one of the filters.
+function matchesFilter(tags = [], filter) {
+  const isGame = tags.includes("game");
+  const isStudio = tags.includes("company");
+  if (filter === "Games") return isGame;
+  if (filter === "Studio") return isStudio;
+  if (filter === "Development") return !isGame && !isStudio;
+  return true;
+}
+
 export default function Blog() {
   const [filter, setFilter] = useState("All posts");
   const [query, setQuery] = useState("");
   const posts = getAllPosts().filter(
     (post) =>
-      (filter === "All posts" ||
-        (filter === "Games"
-          ? post.frontmatter.tags?.includes("game")
-          : filter === "Studio"
-            ? post.frontmatter.tags?.includes("company")
-            : post.frontmatter.tags?.includes("Agents"))) &&
+      matchesFilter(post.frontmatter.tags, filter) &&
       `${post.frontmatter.title} ${post.frontmatter.excerpt} ${post.frontmatter.tags?.join(" ")}`
         .toLowerCase()
         .includes(query.toLowerCase()),

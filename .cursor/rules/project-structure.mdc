@@ -5,28 +5,30 @@ description: Project structure and architecture guidelines
 
 # Bonehead Labs Site - Project Structure
 
+[README.md](mdc:README.md) has the full page list, the blog schedule and the deployment notes. Keep it and these rules up to date when they change.
+
 ## Core Architecture
 - **Framework**: React 18 with Vite
-- **Routing**: React Router DOM (HashRouter)
-- **Styling**: Tailwind CSS with custom CSS variables
+- **Routing**: React Router (`BrowserRouter`) on a custom domain, so the base path is `/`
+- **Styling**: plain CSS classes and custom properties in `src/index.css`. Tailwind is installed, but no page uses its classes
 - **Animations**: Framer Motion
 - **Markdown**: React Markdown with syntax highlighting
 
 ## Key Files
-- [src/App.jsx](mdc:src/App.jsx) - Main app component with theme state and routing
+- [src/App.jsx](mdc:src/App.jsx) - Routes, redirects, header, footer, page theme and the animation switch
 - [src/main.jsx](mdc:src/main.jsx) - React entry point
-- [src/index.css](mdc:src/index.css) - Global styles and CSS variables
-- [tailwind.config.js](mdc:tailwind.config.js) - Tailwind configuration
+- [src/index.css](mdc:src/index.css) - Fonts, design tokens, layouts and responsive styles
+- [src/data/site.js](mdc:src/data/site.js) - External links, software list and Apple Man Sam's content
+- [scripts/blog-schedule.mjs](mdc:scripts/blog-schedule.mjs) - Decides which blog posts a build includes
+- [scripts/create-route-pages.mjs](mdc:scripts/create-route-pages.mjs) - Writes a page with its own metadata for each address, and the sitemap
 
 ## Directory Structure
-- `src/pages/` - Page components (Home, About, Projects, etc.)
-- `src/components/` - Reusable UI components
-- `src/utils/` - Shared utilities and common components
-- `src/assets/` - Static assets (images, icons, animations)
-- `src/blog/` - Blog utilities and markdown posts
+- `src/pages/` - One component per page, loaded lazily from App.jsx
+- `src/components/` - Shared components
+- `src/data/` - Content that pages read
+- `src/blog/` - Blog utilities and Markdown posts
+- `src/styles/instrumenta.css` - The `/software` page, which follows the Instrumenta brand
+- `public/media/` - Optimized images used on the pages
 
-## Theme System
-- Uses CSS custom properties for theming
-- Light/dark mode with persistent storage
-- Theme variables defined in App.jsx: `--paper`, `--ink`, `--cyan`, `--deep`, `--code-bg`
-- Theme toggle in navigation header
+## Adding a Page
+Add the route in App.jsx and its title and description in `scripts/create-route-pages.mjs`. Without the second step a direct link to the page has no metadata of its own.
