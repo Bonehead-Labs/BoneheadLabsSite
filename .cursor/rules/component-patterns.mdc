@@ -6,43 +6,46 @@ description: React component patterns and best practices
 # Component Patterns
 
 ## Common Components
-Use shared components from [src/utils/common.jsx](mdc:src/utils/common.jsx):
-- `Container` - Consistent max-width and padding
-- `FadeIn` - Scroll-triggered fade animation
-- `FadeInInitial` - Immediate fade animation
-
-## Animation Patterns
-- Use Framer Motion for complex animations
-- Apply `Reveal` component for scroll-triggered reveals
-- Use `AnimatePresence` for enter/exit animations
-- Prefer `motion.div` over `div` when animations are needed
+Use the shared components from [src/components/UI.jsx](mdc:src/components/UI.jsx):
+- `SEO` - Page title, description, share picture and canonical link. Every page needs one
+- `Reveal` - Scroll-triggered reveal
+- `Kicker` and `SectionHead` - Small label, and a section's label with its heading
+- `Button` and `TextLink` - Pass `to` for a page on the site and `href` for an outside link
+- `Sticker` - Decorative object that can be dragged
 
 ## Page Structure
 Each page should follow this pattern:
 ```jsx
 export default function PageName() {
   return (
-    <div className="min-h-screen bg-[var(--paper)]">
-      <Container className="py-16">
-        {/* Page content */}
-      </Container>
-    </div>
+    <>
+      <SEO title="Page name" description="One plain sentence." />
+      <section className="page-hero wrap">
+        <Reveal>
+          <Kicker>Label</Kicker>
+          <h1>
+            Page name<em>.</em>
+          </h1>
+        </Reveal>
+      </section>
+      <section className="section wrap">{/* Page content */}</section>
+    </>
   );
 }
 ```
 
-## Theme Integration
-- Access theme state through props from App.jsx
-- Use CSS variables for all colors
-- Ensure proper contrast in both light and dark modes
-- Test theme switching functionality
+## Animation
+- Use `Reveal` for scroll-triggered reveals and Framer Motion for anything more complex
+- Visitors can pause animations, and the site follows their device's reduced-motion setting. Read `useMotion()` before starting an animation of your own
 
 ## Navigation
-- Use React Router's `Link` component for internal navigation
-- Apply consistent hover states: `hover:text-[var(--ink)]`
-- Use `useLocation` for active state detection if needed
+- Use React Router's `Link` for pages on the site, or `Button` and `TextLink` with `to`
+
+## Accessibility
+- Give images `alt` text, `width` and `height`; use an empty `alt` for decoration
+- Mark decorative icons `aria-hidden="true"`
 
 ## Blog Integration
-- Use `getRecentPosts()` and `getPostBySlug()` from [src/blog/blogUtils.js](mdc:src/blog/blogUtils.js)
-- Apply `blog-content` class for markdown styling
+- Use `getAllPosts()`, `getRecentPosts()` and `getPostBySlug()` from [src/blog/blogUtils.js](mdc:src/blog/blogUtils.js)
 - Use `resolvePostImage()` for image paths
+- Tag a post `game` to show it under Games or `company` to show it under Studio. Any other post shows under Development

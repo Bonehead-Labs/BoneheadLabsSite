@@ -58,6 +58,8 @@ The contact form opens the visitor's email application with a draft; it does not
 
 Add a Markdown file named `YYYY-MM-DD-slug.md` to `src/blog/posts/`, with `title`, `date`, `excerpt`, `tags`, `readTime`, `image` and `author` in its front matter. `image` is the post's cover and also the picture shown when its link is shared.
 
+A post tagged `game` shows under the blog's Games filter and one tagged `company` under Studio. Every other post shows under Development.
+
 A post dated after today's date in Melbourne is scheduled: a production or review build leaves it out of the bundle, the blog, the direct-link pages and the sitemap. `npm run dev` shows every post, scheduled ones included.
 
 The deploy workflow runs every day at 20:00 UTC, so a post appears on its date without another push. GitHub often starts scheduled runs late, by several hours at times. To publish sooner on the day, run the workflow by hand from the Actions tab. GitHub also turns scheduled runs off after 60 days without a commit.
