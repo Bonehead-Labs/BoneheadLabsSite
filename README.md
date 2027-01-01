@@ -33,17 +33,20 @@ After editing, run `npm run build:review` again and refresh the browser. Use the
 | `/`                    | Bonehead Labs studio homepage and featured work             |
 | `/games`               | Apple Man Sam, with Lift and Suck Up the Sea in development |
 | `/games/apple-man-sam` | Dedicated Apple Man Sam campaign and gameplay gallery       |
+| `/lift`                | Lift's own page, with its own look                          |
+| `/suck-up-the-sea`     | Suck Up the Sea's own page, with its own look               |
 | `/software`            | The eight Instrumenta apps and other public repositories    |
 | `/about`               | Founder, studio history and the 2025 itch.io prototypes     |
 | `/blog`                | Searchable blog; scheduled posts stay hidden until their date |
 | `/blog/:slug`          | One Markdown post                                           |
 | `/contact`             | Email address, social links and email-draft helper          |
 
-The earlier `/projects` address redirects to `/software`; `/apple-man-sam` and `/applemansam` redirect to the game campaign, and `/lift` to the in-development section of `/games`. The Steam pages link to `/applemansam` and `/lift`. Legacy hash links are recovered. Unknown pages have a designed not-found screen.
+The earlier `/projects` address redirects to `/software`; `/apple-man-sam` and `/applemansam` redirect to the game campaign. The Steam pages link to `/applemansam` and `/lift`. Legacy hash links are recovered. Unknown pages have a designed not-found screen.
 
 - `src/data/site.js`: external links, software descriptions, prototypes, repositories, and Apple Man Sam's gallery, loadouts, bosses, maps and system requirements.
 - `src/components/Mascot.jsx`: the animated vector mascot (eye tracking, blinking, click reaction). `mascotPaths.js` holds its traced layers.
 - `src/components/Showcase.jsx`: the Apple Man Sam and Instrumenta showcases, and the in-development cards for Lift and Suck Up the Sea, shared by the home and games pages.
+- `src/pages/Lift.jsx`, `src/pages/SuckUpTheSea.jsx`: the two game pages. They share `src/components/GamePage.jsx` and `src/styles/game-pages.css`, and use their own header and footer, so `App.jsx` hides the studio's. Their fonts are in `public/fonts/games/`. Suck Up the Sea's own accounts go in `links.seaSocial` once they exist.
 - `src/components/UI.jsx`: buttons, reveals, draggable stickers and page metadata.
 - `src/index.css`: fonts, design tokens, layouts, animation and responsive styles.
 - `src/styles/instrumenta.css`: the `/software` page, which follows the Instrumenta brand.

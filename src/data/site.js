@@ -1,6 +1,9 @@
 export const links = {
   steam: "https://store.steampowered.com/app/4293080/Apple_Man_Sam/",
   liftSteam: "https://store.steampowered.com/app/5776710/",
+  seaSteam: "https://store.steampowered.com/app/5868280/",
+  // Suck Up the Sea's own accounts, as { label, href }. Add each one once it exists.
+  seaSocial: [],
   github: "https://github.com/Bonehead-Labs",
   youtube: "https://www.youtube.com/@Bonehead-Labs",
   x: "https://x.com/Bonehead_Labs",

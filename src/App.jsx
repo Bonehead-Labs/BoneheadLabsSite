@@ -22,6 +22,8 @@ const About = lazy(() => import("./pages/About"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Lift = lazy(() => import("./pages/Lift"));
+const SuckUpTheSea = lazy(() => import("./pages/SuckUpTheSea"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const navItems = [
   ["/games", "Games"],
@@ -29,6 +31,9 @@ const navItems = [
   ["/about", "About"],
   ["/blog", "Blog"],
 ];
+// Games with their own look. These pages bring their own header and footer, and a page theme.
+const gameThemes = { "/suck-up-the-sea": "sea", "/lift": "lift" };
+const gameTheme = (pathname) => gameThemes[pathname.replace(/\/+$/, "")];
 
 function Nav({ motionEnabled, toggleMotion, systemReducedMotion }) {
   const [open, setOpen] = useState(false);
@@ -53,6 +58,7 @@ function Nav({ motionEnabled, toggleMotion, systemReducedMotion }) {
     document.addEventListener("keydown", handleKey);
     return () => document.removeEventListener("keydown", handleKey);
   }, [open]);
+  if (gameTheme(location.pathname)) return null;
   const motionLabel = systemReducedMotion
     ? "Animations off to match your device settings"
     : motionEnabled
@@ -116,6 +122,8 @@ function Nav({ motionEnabled, toggleMotion, systemReducedMotion }) {
   );
 }
 function Footer() {
+  const { pathname } = useLocation();
+  if (gameTheme(pathname)) return null;
   return (
     <footer className="site-footer">
       <div className="footer-peek" aria-hidden="true">
@@ -217,11 +225,13 @@ function PagePosition() {
 function PageTheme() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const theme = pathname.startsWith("/games/apple-man-sam")
-      ? "sam"
-      : pathname.startsWith("/software")
-        ? "ins"
-        : "studio";
+    const theme =
+      gameTheme(pathname) ??
+      (pathname.startsWith("/games/apple-man-sam")
+        ? "sam"
+        : pathname.startsWith("/software")
+          ? "ins"
+          : "studio");
     document.documentElement.dataset.theme = theme;
   }, [pathname]);
   return null;
@@ -285,15 +295,13 @@ export default function App() {
                   path="/apple-man-sam"
                   element={<Navigate to="/games/apple-man-sam" replace />}
                 />
-                {/* The website links on the two Steam pages. */}
+                {/* The website link on Apple Man Sam's Steam page. Lift's is /lift. */}
                 <Route
                   path="/applemansam"
                   element={<Navigate to="/games/apple-man-sam" replace />}
                 />
-                <Route
-                  path="/lift"
-                  element={<Navigate to="/games#in-development" replace />}
-                />
+                <Route path="/lift" element={<Lift />} />
+                <Route path="/suck-up-the-sea" element={<SuckUpTheSea />} />
                 <Route path="/software" element={<Projects />} />
                 <Route
                   path="/projects"

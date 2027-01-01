@@ -1428,7 +1428,10 @@ mark {
   font: 500 0.82rem var(--mono);
   color: var(--muted);
 }
-.lab-steam {
+.lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
   margin-top: 18px;
 }
 .lab-art {

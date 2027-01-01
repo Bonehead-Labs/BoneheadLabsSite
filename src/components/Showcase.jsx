@@ -190,6 +190,7 @@ const labGames = [
       { icon: Layers3, label: "Pixel art" },
     ],
     note: "In playtesting. Details will change.",
+    page: "/lift",
     steam: links.liftSteam,
   },
   {
@@ -206,6 +207,8 @@ const labGames = [
       { icon: Earth, label: "A real Earth" },
     ],
     note: "Early in development. Details will change.",
+    page: "/suck-up-the-sea",
+    steam: links.seaSteam,
   },
 ];
 
@@ -240,11 +243,10 @@ export function LabProjects() {
               ))}
             </ul>
             <p className="lab-note">{game.note}</p>
-            {game.steam && (
-              <TextLink href={game.steam} className="lab-steam">
-                {game.title} on Steam
-              </TextLink>
-            )}
+            <div className="lab-links">
+              <TextLink to={game.page}>About {game.title}</TextLink>
+              <TextLink href={game.steam}>{game.title} on Steam</TextLink>
+            </div>
           </div>
         </Reveal>
       ))}

@@ -33,7 +33,14 @@ const routes = [
   [
     "lift",
     "Lift",
-    "Lift is a 2D pixel-art factory game about running a space elevator. In development at Bonehead Labs.",
+    "Lift is a 2D pixel-art factory game about running a space elevator. Build a factory at the bottom and sell what it makes at the top. Planned for 2027 on Steam.",
+    "/media/lift/share.jpg",
+  ],
+  [
+    "suck-up-the-sea",
+    "Suck Up the Sea",
+    "Suck Up the Sea is a co-op incremental game for 1 to 12 players. Drain the Earth's oceans for a thirsty alien, starting with a straw. Planned for 2027 on Steam.",
+    "/media/suck-up-the-sea/share.jpg",
   ],
   [
     "software",
@@ -67,7 +74,6 @@ const aliases = {
   projects: "software",
   "apple-man-sam": "games/apple-man-sam",
   applemansam: "games/apple-man-sam",
-  lift: "games",
 };
 // Only published posts get a page and a sitemap entry; scheduled ones wait for their date.
 for (const { file, attributes } of readPosts()) {

@@ -1,0 +1,719 @@
+/* Suck Up the Sea and Lift each have their own look: type, colour and layout. Everything here is
+   scoped to .gp, so nothing reaches the studio's pages. Fonts are self-hosted (OFL). */
+
+@font-face {
+  font-family: "Titan One";
+  font-display: swap;
+  src: url("/fonts/games/titan-one-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("/fonts/games/nunito-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jersey 25";
+  font-display: swap;
+  src: url("/fonts/games/jersey-25-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/games/barlow-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/games/barlow-600-latin.woff2") format("woff2");
+}
+
+/* ---- Shared frame ---- */
+:root[data-theme="sea"] {
+  --page-bg: #0b2149;
+}
+:root[data-theme="lift"] {
+  --page-bg: #08081a;
+}
+:root[data-theme="sea"] body::after,
+:root[data-theme="lift"] body::after {
+  display: none;
+}
+:root[data-theme="sea"],
+:root[data-theme="lift"] {
+  scroll-padding-top: 20px;
+}
+.gp {
+  overflow-x: clip;
+}
+.gp-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+.gp h1,
+.gp h2 {
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+.gp-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-top: 16px;
+}
+.gp-nav a:not(.gp-btn, .gp-studio) {
+  padding-block: 10px;
+}
+.gp-nav .gp-wide {
+  display: none;
+}
+.gp-studio {
+  margin-right: auto;
+}
+.gp-studio img {
+  width: 150px;
+}
+.gp-btn {
+  display: inline-block;
+}
+.gp-trailer {
+  position: relative;
+  display: block;
+}
+.gp-trailer img {
+  width: 100%;
+}
+.gp-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+.gp-play svg {
+  margin-left: 6px;
+}
+.gp-trailer-label {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding: 6px 12px;
+}
+.gp-footer {
+  padding: 38px 0 44px;
+  font-size: 16px;
+}
+.gp-footer .gp-wrap {
+  display: grid;
+  gap: 24px;
+}
+.gp-footer img {
+  width: 210px;
+  margin-bottom: 14px;
+}
+.gp-footer nav a {
+  display: inline-block;
+  margin-right: 22px;
+  padding-block: 9px;
+}
+.gp-small {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* ---- Suck Up the Sea: the page drains from the surface to the sea floor ---- */
+.gp-sea {
+  --navy: #0b2149;
+  --cream: #fdf1d9;
+  --red: #d8412b;
+  background: var(--navy);
+  color: var(--navy);
+  font:
+    600 17px/1.5 "Nunito",
+    "Trebuchet MS",
+    sans-serif;
+  font-variation-settings: normal;
+}
+.gp-sea h2,
+.gp-sea .gp-btn,
+.sea-numbers b {
+  font-family: "Titan One", "Arial Rounded MT Bold", sans-serif;
+  font-weight: 400;
+}
+.gp-sea h2 {
+  font-size: 42px;
+  line-height: 1.02;
+}
+.gp-sea :focus-visible {
+  outline: 4px solid #f3a02e;
+  outline-offset: 3px;
+}
+.gp-sea .gp-btn {
+  padding: 17px 24px 16px;
+  border: 3px solid var(--navy);
+  border-radius: 99px;
+  background: var(--red);
+  box-shadow: 0 5px 0 var(--navy);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+.gp-sea .gp-btn:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--navy);
+}
+.gp-sea .gp-btn-small {
+  padding: 13px 17px 12px;
+  box-shadow: 0 3px 0 var(--navy);
+  font-size: 15px;
+}
+.gp-sea .gp-nav {
+  font-weight: 800;
+}
+.sea-hero {
+  position: relative;
+  height: 760px;
+  background: #4d92d6 url("/media/suck-up-the-sea/03_straw_station_scale.webp")
+    47% 100% / cover;
+  color: #fff;
+}
+.sea-hero h1 img {
+  width: 340px;
+  margin-top: 26px;
+}
+.sea-say {
+  max-width: 440px;
+  margin-top: 20px;
+  padding: 15px 18px;
+  border: 3px solid var(--navy);
+  border-radius: 22px;
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.sea-go {
+  margin-top: 200px;
+  text-align: center;
+}
+.sea-wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 56px;
+}
+.sea-water {
+  position: relative;
+  padding: 34px 0 96px;
+  background: linear-gradient(#17a39b, #0f7f80 30%, #0a5f74);
+  color: #fff;
+}
+.sea-straw {
+  position: absolute;
+  top: -160px;
+  right: 34px;
+  z-index: 1;
+  width: 34px;
+  height: 307px;
+  transform: rotate(9deg);
+}
+.sea-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-right: 74px;
+}
+.sea-facts li {
+  padding: 7px 15px;
+  border-radius: 99px;
+  background: rgb(11 33 73 / 0.5);
+  font-size: 15px;
+  font-weight: 800;
+}
+.sea-step {
+  display: grid;
+  gap: 22px;
+  margin-top: 62px;
+}
+.sea-step p {
+  max-width: 470px;
+  margin-top: 12px;
+  font-size: 19px;
+}
+.sea-pic {
+  overflow: hidden;
+  border: 5px solid var(--cream);
+  border-radius: 26px;
+  box-shadow: 0 9px 0 rgb(11 33 73 / 0.45);
+  transform: rotate(-1.6deg);
+}
+.sea-step:nth-of-type(even) .sea-pic {
+  transform: rotate(1.6deg);
+}
+.sea-visitor {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 560px;
+  padding-bottom: 74px;
+  background: #40809a url("/media/suck-up-the-sea/10_visitor_rising.webp") 46%
+    60% / cover;
+}
+.sea-visitor h2 {
+  color: var(--cream);
+  font-size: 46px;
+}
+.sea-visitor p {
+  margin-top: 10px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+.sea-floor {
+  padding: 52px 0 84px;
+  background: #e6c594;
+}
+.sea-lead {
+  max-width: 620px;
+  margin-top: 14px;
+  font-size: 19px;
+}
+.sea-big {
+  width: 100%;
+  height: 300px;
+  margin-top: 28px;
+  border: 5px solid var(--navy);
+  border-radius: 26px;
+  object-fit: cover;
+}
+.sea-numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 18px;
+  margin-top: 34px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.sea-numbers b {
+  display: block;
+  margin-bottom: 7px;
+  color: #b32c18;
+  font-size: 29px;
+  line-height: 1;
+}
+.sea-film {
+  padding: 58px 0 64px;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: center;
+}
+.gp-sea .gp-trailer {
+  max-width: 920px;
+  margin: 28px auto 34px;
+  overflow: hidden;
+  border: 5px solid var(--cream);
+  border-radius: 26px;
+}
+.gp-sea .gp-play {
+  width: 84px;
+  height: 84px;
+  border: 4px solid var(--cream);
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--cream);
+}
+.gp-sea .gp-play svg {
+  width: 34px;
+}
+.gp-sea .gp-trailer-label {
+  border-radius: 99px;
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 800;
+}
+.gp-sea .gp-footer {
+  background: #071735;
+  color: #d8e6f5;
+}
+.gp-sea .gp-footer nav {
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ---- Lift: the page rides down the cable from orbit to the town ---- */
+.gp-lift {
+  --cream: #f1e3bf;
+  --amber: #f4c152;
+  --brass: #a77b32;
+  background: #08081a;
+  color: #d9d6cf;
+  font:
+    400 18px/1.55 "Barlow",
+    "Segoe UI",
+    sans-serif;
+  font-variation-settings: normal;
+}
+.gp-lift h2,
+.gp-lift .gp-btn {
+  font-family: "Jersey 25", "Courier New", monospace;
+  font-weight: 400;
+}
+.gp-lift h2 {
+  color: var(--cream);
+  font-size: 46px;
+  line-height: 1;
+}
+.gp-lift :focus-visible {
+  outline: 3px solid #fff;
+  border-radius: 0;
+}
+.gp-lift .gp-nav,
+.gp-lift .gp-footer nav {
+  color: var(--cream);
+  font-weight: 600;
+}
+.gp-lift .gp-btn {
+  padding: 14px 22px 13px;
+  background: var(--amber);
+  box-shadow:
+    inset 0 -4px 0 #b98420,
+    inset 0 3px 0 #ffe09a,
+    0 0 0 3px #0a0c0e;
+  color: #1a1405;
+  font-size: 25px;
+  line-height: 1;
+}
+.gp-lift .gp-btn:hover {
+  background: #ffd06a;
+}
+.lift-hero {
+  position: relative;
+  height: 760px;
+  background: #0c0b3a url("/media/lift/06_ride.webp") 64% 50% / cover;
+}
+.lift-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgb(8 8 26 / 0.95),
+    rgb(8 8 26 / 0) 16%,
+    rgb(8 8 26 / 0) 52%,
+    rgb(8 8 26 / 0.88) 68%,
+    #08081a
+  );
+}
+.lift-hero h1 img {
+  width: 215px;
+  margin-top: 14px;
+}
+.lift-hero .gp-wrap {
+  height: 100%;
+}
+.lift-say {
+  position: absolute;
+  right: 20px;
+  bottom: 26px;
+  left: 20px;
+}
+.lift-say p {
+  max-width: 520px;
+  margin-bottom: 22px;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.lift-say small {
+  display: block;
+  margin-top: 18px;
+  font-size: 16px;
+}
+.lift-ride {
+  position: relative;
+  padding: 44px 0 30px;
+  background: linear-gradient(
+    #08081a,
+    #10112f 30%,
+    #17233f 55%,
+    #24241f 80%,
+    #1d1930
+  );
+}
+.lift-cable {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 12px;
+  background: linear-gradient(
+    90deg,
+    #3b4046,
+    #aeb4ba 40%,
+    #6c7278 60%,
+    #2a2e33
+  );
+}
+.lift-stop {
+  position: relative;
+  padding: 34px 0 40px 34px;
+}
+.lift-lamp {
+  position: absolute;
+  top: 44px;
+  left: -4px;
+  width: 24px;
+  height: 24px;
+  border: 5px solid #23282b;
+  background: var(--amber);
+  box-shadow: 0 0 0 3px var(--brass);
+}
+.lift-copy p {
+  max-width: 470px;
+  margin-top: 12px;
+}
+.lift-frame,
+.gp-lift .gp-trailer {
+  padding: 6px;
+  border: 4px solid #3a4246;
+  background: #14191c;
+  box-shadow: 0 0 0 3px #0a0c0e;
+}
+/* Brass corners, as on the panels in the game. */
+.lift-frame {
+  position: relative;
+  margin-top: 22px;
+}
+.lift-frame i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--brass);
+}
+.lift-frame i:nth-of-type(1) {
+  top: -6px;
+  left: -6px;
+  border-width: 5px 0 0 5px;
+}
+.lift-frame i:nth-of-type(2) {
+  top: -6px;
+  right: -6px;
+  border-width: 5px 5px 0 0;
+}
+.lift-frame i:nth-of-type(3) {
+  bottom: -6px;
+  left: -6px;
+  border-width: 0 0 5px 5px;
+}
+.lift-frame i:nth-of-type(4) {
+  right: -6px;
+  bottom: -6px;
+  border-width: 0 5px 5px 0;
+}
+.lift-frame img {
+  width: 100%;
+}
+.lift-end {
+  padding: 350px 0 60px;
+  background: #000 url("/media/lift/orbit.webp") 82% 0 / auto 340px no-repeat;
+}
+.lift-end h2 {
+  margin-bottom: 8px;
+}
+.gp-lift .gp-trailer {
+  margin: 26px 0 32px;
+}
+.gp-lift .gp-play {
+  width: 88px;
+  height: 64px;
+  background: var(--amber);
+  box-shadow:
+    inset 0 -5px 0 #b98420,
+    0 0 0 4px #0a0c0e;
+  color: #1a1405;
+}
+.gp-lift .gp-play svg {
+  width: 26px;
+}
+.gp-lift .gp-trailer-label {
+  background: #0a0c0e;
+  color: var(--cream);
+  font-size: 16px;
+  font-weight: 600;
+}
+.gp-lift .gp-footer {
+  border-top: 4px solid #2b3134;
+  background: #0b0d12;
+}
+
+@media (min-width: 760px) {
+  .gp-nav {
+    gap: 32px;
+  }
+  .gp-nav .gp-wide {
+    display: block;
+  }
+  .gp-studio img {
+    width: 200px;
+  }
+  .gp-footer .gp-wrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gp-footer nav {
+    text-align: right;
+  }
+  .gp-footer nav a {
+    margin: 0 0 0 22px;
+  }
+
+  .gp-sea h2 {
+    font-size: 60px;
+  }
+  .sea-hero {
+    height: 800px;
+    background-position: 50% 100%;
+  }
+  .gp-sea .gp-nav .gp-wide {
+    font-size: 18px;
+    text-shadow: 0 1px 6px rgb(11 33 73 / 0.7);
+  }
+  .sea-hero h1 img {
+    width: 520px;
+    margin-top: 44px;
+  }
+  .sea-say {
+    max-width: 500px;
+    margin-top: 26px;
+    padding: 18px 24px;
+    font-size: 22px;
+  }
+  .sea-go {
+    margin-top: 28px;
+    text-align: left;
+  }
+  .sea-water {
+    padding-top: 44px;
+  }
+  .sea-straw {
+    top: -230px;
+    right: 9%;
+    width: 52px;
+    height: 470px;
+  }
+  .sea-step {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+    align-items: center;
+    margin-top: 84px;
+  }
+  .sea-step:nth-of-type(even) .sea-pic {
+    order: 2;
+  }
+  .sea-step p {
+    font-size: 21px;
+  }
+  .sea-visitor {
+    height: 700px;
+  }
+  .sea-visitor h2 {
+    font-size: 76px;
+  }
+  .sea-visitor p {
+    font-size: 24px;
+  }
+  .sea-floor {
+    padding-top: 80px;
+  }
+  .sea-big {
+    height: 470px;
+  }
+  .sea-numbers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sea-numbers b {
+    font-size: clamp(30px, 3.6vw, 46px);
+  }
+  .sea-film {
+    padding-top: 80px;
+  }
+
+  .gp-lift {
+    font-size: 20px;
+  }
+  .gp-lift h2 {
+    font-size: 64px;
+  }
+  .lift-hero {
+    height: 800px;
+    background-position: 100% 45%;
+  }
+  .lift-hero::before {
+    background:
+      linear-gradient(rgb(8 8 26 / 0.95), rgb(8 8 26 / 0) 14%),
+      linear-gradient(
+        90deg,
+        rgb(8 8 26 / 0.78),
+        rgb(8 8 26 / 0.35) 45%,
+        rgb(8 8 26 / 0) 62%
+      );
+  }
+  .lift-hero h1 img {
+    width: 430px;
+    margin-top: 70px;
+  }
+  .lift-say {
+    position: static;
+    margin-top: 24px;
+  }
+  .lift-say p {
+    font-size: 29px;
+  }
+  .lift-ride {
+    padding: 70px 0 50px;
+  }
+  .lift-cable {
+    left: 50%;
+    width: 18px;
+    margin-left: -9px;
+  }
+  .lift-stop {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 130px;
+    align-items: center;
+    padding: 52px 0;
+  }
+  .lift-lamp {
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+  }
+  .lift-frame {
+    margin-top: 0;
+  }
+  .lift-stop:nth-of-type(even) .lift-frame {
+    order: -1;
+  }
+  .lift-end {
+    padding: 120px 0 80px;
+    background-position: right -400px top 0;
+    background-size: auto 520px;
+  }
+  .gp-lift .gp-trailer {
+    max-width: 560px;
+  }
+}
